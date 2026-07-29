@@ -1,9 +1,19 @@
 <script setup>
-import { ref } from "vue";
+import { ref, toRaw } from "vue";
+import Logo from "../assets/images/logo.png";
 
 const { question } = defineProps(["question"]);
 
+const emit = defineEmits(["selectedAnswer"]);
+
 const answers = ref(null);
+
+const sendAnswer = () => {
+  emit("selectedAnswer", {
+    questionId: question.id,
+    answer: answers.value,
+  });
+};
 
 const optionsArray = question.options;
 </script>
@@ -24,12 +34,15 @@ const optionsArray = question.options;
             >
               <input
                 type="radio"
-                name="options"
-                :id="option1.id"
+                :name="`questions-${question.id}`"
+                :id="`op-${option1.id}-q${question.id}`"
                 :value="option1"
                 v-model="answers"
+                @change="sendAnswer"
               />
-              <label class="ml-2" :for="option1.id"
+              <label
+                class="ml-2 cursor-pointer"
+                :for="`op-${option1.id}-q${question.id}`"
                 >{{ option1.id }}) {{ option1.text }}</label
               >
             </div>
@@ -37,6 +50,5 @@ const optionsArray = question.options;
         </div>
       </div>
     </div>
-    <p>{{ answers }}</p>
   </section>
 </template>
