@@ -7,7 +7,7 @@ defineProps({
 
 <template>
   <section>
-    <div class="container ml-56 py-6 px-6 border-b-blue-400 w-fit">
+    <div class="container mx-auto md:ml-24 py-6 px-6 border-b-blue-400 w-fit">
       <RouterLink
         :to="`${backTo === 'home' ? '/' : `/${backTo}`}`"
         class="text-blue-500 hover:text-blue-600 flex items-center"
